@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Посещаемость{% endblock %}
+{% block content %}
+<div class="card-box">
+    <h2>Журнал посещаемости</h2>
+
+    <form method="get" class="mb-4">
+        <label>Выберите группу</label>
+        <select name="group_id" class="form-control mb-3" onchange="this.form.submit()">
+            <option value="">-- выберите группу --</option>
+            {% for g in groups %}
+                <option value="{{ g[0] }}" {% if request.args.get('group_id') == g[0]|string %}selected{% endif %}>
+                    {{ g[1] }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    {% if students %}
+    <form method="post">
+        <div class="mb-3">
+            <label>Предмет</label>
+            <select name="subject_id" class="form-control" required>
+                {% for s in subjects %}
+                    <option value="{{ s[0] }}">{{ s[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Дата занятия</label>
+            <input type="date" name="lesson_date" class="form-control" required>
+        </div>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Студент</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for st in students %}
+                <tr>
+                    <td>{{ st[1] }}</td>
+                    <td>
+                        <select name="student_{{ st[0] }}" class="form-control">
+                            <option value="Присутствовал">Присутствовал</option>
+                            <option value="Отсутствовал">Отсутствовал</option>
+                            <option value="Опоздал">Опоздал</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <button class="btn btn-success">Сохранить посещаемость</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

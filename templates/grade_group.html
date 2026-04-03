@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Выставление оценок{% endblock %}
+{% block content %}
+<div class="card-box">
+    <h2>Выставление оценок группе</h2>
+    <form method="post">
+        <div class="mb-3">
+            <label>Студент</label>
+            <select name="student_id" class="form-control" required>
+                {% for s in students %}
+                    <option value="{{ s[0] }}">{{ s[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Предмет</label>
+            <select name="subject_id" class="form-control" required>
+                {% for sub in subjects %}
+                    <option value="{{ sub[0] }}">{{ sub[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Модуль 1</label>
+            <input type="number" name="module1" class="form-control" min="0" max="30">
+        </div>
+
+        <div class="mb-3">
+            <label>Модуль 2</label>
+            <input type="number" name="module2" class="form-control" min="0" max="30">
+        </div>
+
+        <div class="mb-3">
+            <label>Экзамен</label>
+            <input type="number" name="exam" class="form-control" min="0" max="40">
+        </div>
+
+        <button class="btn btn-success">Сохранить</button>
+    </form>
+</div>
+{% endblock %}

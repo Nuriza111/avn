@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Расписание{% endblock %}
+
+{% block content %}
+<div class="card-box">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Расписание занятий</h2>
+            <p class="text-muted mb-0">
+                {% if role == 'student' %}
+                    Ваше недельное расписание
+                {% else %}
+                    Ваше расписание преподавателя
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    {% if schedule %}
+        <div class="table-responsive">
+            <table class="table align-middle schedule-table">
+                <thead>
+                    <tr>
+                        <th>День</th>
+                        <th>Время</th>
+                        <th>Дисциплина</th>
+                        <th>
+                            {% if role == 'student' %}
+                                Преподаватель
+                            {% else %}
+                                Группа
+                            {% endif %}
+                        </th>
+                        <th>Аудитория</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in schedule %}
+                    <tr>
+                        <td>
+                            <span class="day-badge">{{ row[0] }}</span>
+                        </td>
+                        <td>
+                            <div class="fw-semibold">{{ row[1] }} – {{ row[2] }}</div>
+                        </td>
+                        <td>
+                            <div class="subject-name">{{ row[3] }}</div>
+                        </td>
+                        <td>{{ row[4] }}</td>
+                        <td>{{ row[5] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-secondary mb-0">
+            Расписание пока не найдено.
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .schedule-table thead th {
+        background: #eef4ff;
+        color: #234;
+        border: none;
+        font-weight: 700;
+        padding: 14px;
+    }
+
+    .schedule-table tbody tr {
+        border-bottom: 1px solid #edf1f7;
+    }
+
+    .schedule-table tbody td {
+        padding: 16px 14px;
+        vertical-align: middle;
+    }
+
+    .schedule-table tbody tr:hover {
+        background: #f9fbff;
+    }
+
+    .day-badge {
+        display: inline-block;
+        background: #0d6efd;
+        color: white;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-weight: 600;
+        min-width: 48px;
+        text-align: center;
+    }
+
+    .subject-name {
+        font-weight: 600;
+        color: #1b2a4a;
+    }
+</style>
+{% endblock %}

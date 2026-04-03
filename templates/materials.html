@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Материалы{% endblock %}
+{% block content %}
+<div class="card-box">
+    <h2>Материалы</h2>
+
+    {% if role == 'teacher' %}
+    <form method="post" enctype="multipart/form-data" class="mb-4">
+        <div class="mb-3">
+            <label>Название</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Описание</label>
+            <textarea name="description" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Дисциплина</label>
+            <select name="subject_id" class="form-control" required>
+                {% for subject in subjects %}
+                    <option value="{{ subject[0] }}">{{ subject[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Файл</label>
+            <input type="file" name="file" class="form-control">
+        </div>
+        <button class="btn btn-primary">Загрузить</button>
+    </form>
+    {% endif %}
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Предмет</th>
+                <th>Файл</th>
+                {% if role == 'student' %}
+                    <th>Преподаватель</th>
+                {% endif %}
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for m in materials %}
+            <tr>
+                <td>{{ m[1] }}</td>
+                <td>{{ m[2] }}</td>
+                <td>{{ m[4] }}</td>
+                <td>
+                    {% if m[3] %}
+                        <a href="{{ url_for('uploaded_file', filename=m[3]) }}" target="_blank">Открыть</a>
+                    {% else %}
+                        Нет файла
+                    {% endif %}
+                </td>
+                {% if role == 'student' %}
+                    <td>{{ m[5] }}</td>
+                    <td>{{ m[6] }}</td>
+                {% else %}
+                    <td>{{ m[5] }}</td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Расписание{% endblock %}
+
+{% block content %}
+<div class="card-box">
+    <h2 class="mb-1">Расписание занятий</h2>
+    <p class="text-muted mb-4">
+        {% if role == 'student' %}
+            Недельное расписание студента
+        {% else %}
+            Недельное расписание преподавателя
+        {% endif %}
+    </p>
+
+    {% if schedule %}
+        {% for day, lessons in schedule.items() %}
+            <div class="day-card mb-4">
+                <div class="day-header">{{ day }}</div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Дисциплина</th>
+                                <th>
+                                    {% if role == 'student' %}
+                                        Преподаватель
+                                    {% else %}
+                                        Группа
+                                    {% endif %}
+                                </th>
+                                <th>Аудитория</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for lesson in lessons %}
+                            <tr>
+                                <td class="fw-semibold">{{ lesson[1] }} – {{ lesson[2] }}</td>
+                                <td>{{ lesson[3] }}</td>
+                                <td>{{ lesson[4] }}</td>
+                                <td>{{ lesson[5] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-secondary mb-0">
+            Расписание пока не найдено.
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .day-card {
+        background: #f9fbff;
+        border: 1px solid #e8eef8;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .day-header {
+        background: linear-gradient(90deg, #0d6efd, #4d8dff);
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 14px 18px;
+    }
+
+    .table thead th {
+        background: #eef4ff;
+        border: none;
+        padding: 14px;
+    }
+
+    .table tbody td {
+        padding: 14px;
+    }
+
+    .table tbody tr:hover {
+        background: #f4f8ff;
+    }
+</style>
+{% endblock %}

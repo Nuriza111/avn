@@ -1,0 +1,33 @@
+{% extends 'guest_base.html' %}
+{% block title %}Авторизация{% endblock %}
+
+{% block content %}
+<h2>Вход</h2>
+<p class="sub">Введите email, пароль и выберите роль</p>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control modern-input" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Пароль</label>
+        <input type="password" name="password" class="form-control modern-input" required>
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label">Роль</label>
+        <select name="role" class="form-select modern-input" required>
+            <option value="student">Студент</option>
+            <option value="teacher">Преподаватель</option>
+        </select>
+    </div>
+
+    <button type="submit" class="cool-btn">Войти</button>
+</form>
+
+<div class="auth-link">
+    Нет аккаунта? <a href="{{ url_for('register') }}">Регистрация</a>
+</div>
+{% endblock %}

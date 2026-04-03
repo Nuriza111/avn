@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Группы{% endblock %}
+{% block content %}
+<div class="card-box">
+    <h2>Мои группы</h2>
+    <ul class="list-group">
+        {% for group in groups %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ group[1] }}
+                <a href="{{ url_for('grade_group', group_id=group[0]) }}" class="btn btn-sm btn-primary">
+                    Выставить оценки
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

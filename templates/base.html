@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Электронный университет{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(59,130,246,0.18), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(37,99,235,0.14), transparent 30%),
+                linear-gradient(135deg, #eef4ff, #f8fbff 45%, #eef6ff);
+            color: #0f172a;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            color: white;
+            padding: 26px 20px;
+            box-shadow: 10px 0 28px rgba(37, 99, 235, 0.14);
+        }
+
+        .sidebar.student {
+            background: linear-gradient(180deg, #2563eb, #1d4ed8 55%, #1e40af);
+        }
+
+        .sidebar.teacher {
+            background: linear-gradient(180deg, #0f766e, #0d9488 55%, #115e59);
+        }
+
+        .profile-box {
+            border-radius: 24px;
+            padding: 20px 18px;
+            background: rgba(255,255,255,0.14);
+            margin-bottom: 26px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        .profile-name {
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        .profile-sub {
+            font-size: 15px;
+            opacity: 0.92;
+        }
+
+        .menu-title {
+            font-size: 13px;
+            opacity: 0.78;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            transition: all 0.25s ease;
+            font-size: 17px;
+            line-height: 1.35;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.16);
+            transform: translateX(4px);
+        }
+
+        .logout-link {
+            margin-top: 24px;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .content-area {
+            padding: 34px;
+        }
+
+        .topbar {
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 30px;
+            padding: 24px 28px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            margin-bottom: 28px;
+        }
+
+        .topbar h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .role-badge.student {
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            color: #2563eb;
+        }
+
+        .role-badge.teacher {
+            background: linear-gradient(135deg, #ccfbf1, #ecfeff);
+            color: #0f766e;
+        }
+
+        .alert {
+            border-radius: 18px;
+            border: none;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row g-0">
+        {% set role = session.get('role') %}
+        <div class="col-md-4 col-lg-3 sidebar {% if role == 'student' %}student{% else %}teacher{% endif %}">
+            <div class="profile-box">
+                <div class="profile-name">{{ sidebar_name if sidebar_name else "Пользователь" }}</div>
+                <div class="profile-sub">
+                    {% if role == 'student' %}
+                        {{ sidebar_group if sidebar_group else "Группа не указана" }}
+                    {% else %}
+                        Преподаватель
+                    {% endif %}
+                </div>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}">Главная</a>
+
+            {% if role == 'student' %}
+                <div class="menu-title">Студент</div>
+                <a href="{{ url_for('student_schedule') }}">Расписание</a>
+                <a href="{{ url_for('student_grades') }}">Оценки</a>
+                <a href="{{ url_for('student_materials') }}">Материалы</a>
+                <a href="{{ url_for('register_subjects') }}">Предметы</a>
+                <a href="{{ url_for('gpa') }}">Средний балл</a>
+            {% elif role == 'teacher' %}
+                <div class="menu-title">Преподаватель</div>
+                <a href="{{ url_for('teacher_schedule') }}">Расписание</a>
+                <a href="{{ url_for('teacher_groups') }}">Мои группы</a>
+                <a href="{{ url_for('teacher_materials') }}">Материалы</a>
+                <a href="{{ url_for('attendance') }}">Посещаемость</a>
+            {% endif %}
+
+            <a href="{{ url_for('logout') }}" class="logout-link">Выйти</a>
+        </div>
+
+        <div class="col-md-8 col-lg-9 content-area">
+            <div class="topbar d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    {% if session.get('role') == 'student' %}
+                        <h2>Личный кабинет студента</h2>
+                        <p>Добро пожаловать</p>
+                    {% elif session.get('role') == 'teacher' %}
+                        <h2>Кабинет преподавателя</h2>
+                        <p>Добро пожаловать</p>
+                    {% else %}
+                        <h2>Личный кабинет</h2>
+                        <p></p>
+                    {% endif %}
+                </div>
+                <div class="role-badge {% if role == 'student' %}student{% else %}teacher{% endif %}">
+                    {% if role == 'student' %}Студент{% else %}Преподаватель{% endif %}
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-info">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+</body>
+</html>
